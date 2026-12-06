@@ -1,0 +1,195 @@
+
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hi",
+        "Hello",
+        "Hey",
+        "Good morning",
+        "Good afternoon",
+        "Good evening",
+        "Namaste",
+        "How are you"
+      ],
+      "responses": [
+        "Welcome to Shri Vishwakarma Skill University! How can I help you?",
+        "Hello! I am your SVSU Student Assistant. Ask me anything about the university."
+      ]
+    },
+    {
+      "tag": "about_university",
+      "patterns": [
+        "Tell me about SVSU",
+        "What is SVSU",
+        "About university",
+        "Where is SVSU located",
+        "University address",
+        "Tell me about the college"
+      ],
+      "responses": [
+        "Shri Vishwakarma Skill University (SVSU) is located at Village Dudhola, Palwal, Haryana."
+      ]
+    },
+    {
+      "tag": "admission",
+      "patterns": [
+        "How can I get admission",
+        "Admission process",
+        "How to apply",
+        "Admission procedure",
+        "How can I take admission",
+        "When does admission start"
+      ],
+      "responses": [
+        "You can apply through the official SVSU admission portal: https://admission.svsu.ac.in"
+      ]
+    },
+    {
+      "tag": "courses",
+      "patterns": [
+        "Which courses are available",
+        "List of courses",
+        "Available programs",
+        "What courses does SVSU offer",
+        "Tell me about courses",
+        "Which degree courses are available"
+      ],
+      "responses": [
+        "SVSU offers various undergraduate and postgraduate programmes, including MCA, B.Tech, MBA, BBA and BCA. Ask me about a particular course for more details."
+      ]
+    },
+    {
+      "tag": "mca",
+      "patterns": [
+        "What is MCA",
+        "MCA course details",
+        "MCA duration",
+        "MCA eligibility",
+        "Tell me about MCA"
+      ],
+      "responses": [
+        "MCA is a postgraduate computer application programme. It has a duration of 2 years (4 semesters)."
+      ]
+    },
+    {
+      "tag": "btech",
+      "patterns": [
+        "What is BTech",
+        "B Tech course details",
+        "BTech duration",
+        "BTech eligibility",
+        "Tell me about BTech"
+      ],
+      "responses": [
+        "B.Tech is an undergraduate engineering programme. Its duration is generally 4 years. Confirm the specific SVSU programme details from the university."
+      ]
+    },
+    {
+      "tag": "mba",
+      "patterns": [
+        "What is MBA",
+        "MBA course details",
+        "MBA duration",
+        "MBA eligibility",
+        "Tell me about MBA"
+      ],
+      "responses": [
+        "MBA is a postgraduate management programme. Its duration is generally 2 years."
+      ]
+    },
+    {
+      "tag": "bba",
+      "patterns": [
+        "What is BBA",
+        "BBA course details",
+        "BBA duration",
+        "BBA eligibility",
+        "Tell me about BBA"
+      ],
+      "responses": [
+        "BBA is an undergraduate business administration programme. Its duration is generally 3 years."
+      ]
+    },
+    {
+      "tag": "bca",
+      "patterns": [
+        "What is BCA",
+        "BCA course details",
+        "BCA duration",
+        "BCA eligibility",
+        "Tell me about BCA"
+      ],
+      "responses": [
+        "BCA is an undergraduate computer application programme. Its duration is generally 3 years."
+      ]
+    },
+    {
+      "tag": "fees",
+      "patterns": [
+        "What are the fees",
+        "Course fees",
+        "Fee structure",
+        "How much is the fee",
+        "Semester fees",
+        "Admission fee"
+      ],
+      "responses": [
+        "Please mention your course name so I can help you with its fee details."
+      ]
+    },
+    {
+      "tag": "scholarship",
+      "patterns": [
+        "Is scholarship available",
+        "Scholarship details",
+        "How to apply for scholarship",
+        "Any scholarship for students"
+      ],
+      "responses": [
+        "For scholarship eligibility and application details, please check the official university website or contact the admission office."
+      ]
+    },
+    {
+      "tag": "contact",
+      "patterns": [
+        "Contact university",
+        "University phone number",
+        "Contact details",
+        "How can I contact SVSU",
+        "University email"
+      ],
+      "responses": [
+        "SVSU Helpline: 1800 1800 147. Email: info@svsu.ac.in. Website: https://svsu.ac.in"
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "Thank you",
+        "Thanks",
+        "Thank you so much",
+        "That was helpful"
+      ],
+      "responses": [
+        "You're welcome! Feel free to ask more questions.",
+        "Happy to help! Best wishes for your studies."
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "Bye",
+        "Goodbye",
+        "See you",
+        "Exit",
+        "Talk to you later"
+      ],
+      "responses": [
+        "Goodbye! Have a great day.",
+        "Thank you for using SVSU Student Assistant."
+      ]
+    }
+  ]
+}

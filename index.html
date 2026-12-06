@@ -1,0 +1,980 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVSU AI Student Assistant</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f4f5fb;
+    color: #20243a;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    background: #11152d;
+    color: white;
+    padding: 25px 17px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6559ed, #a855f7);
+    font-size: 22px;
+}
+
+.logo {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+.subtitle {
+    font-size: 11px;
+    color: #a6aac5;
+    margin: 5px 0 35px 55px;
+}
+
+.nav-title {
+    color: #858ba9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin: 20px 10px 12px;
+    text-transform: uppercase;
+}
+
+.nav-item {
+    display: block;
+    color: #c9cce0;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 10px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    transition: .25s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: linear-gradient(100deg, #5146d8, #7855dc);
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 30px;
+    font-size: 11px;
+    color: #a6aac5;
+    line-height: 1.9;
+    border-top: 1px solid #292e4b;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 26px 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 12px;
+}
+
+.topbar h2 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.status {
+    background: #e4f9ee;
+    color: #13864b;
+    padding: 9px 15px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* WELCOME BANNER */
+
+.welcome {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #302b78, #5847c8, #8954d9);
+    color: white;
+    padding: 30px;
+    border-radius: 19px;
+    margin-bottom: 24px;
+    box-shadow: 0 9px 25px #5146d830;
+}
+
+.welcome h2 {
+    font-size: 24px;
+    margin-bottom: 11px;
+}
+
+.welcome p {
+    font-size: 13px;
+    color: #e8e5ff;
+    line-height: 1.7;
+    max-width: 700px;
+}
+
+.welcome-tag {
+    display: inline-block;
+    background: #ffffff20;
+    border: 1px solid #ffffff35;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    margin-bottom: 15px;
+}
+
+/* INTERACTIVE COURSE CARDS */
+
+.course-section {
+    margin-bottom: 24px;
+}
+
+.course-section h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+    color: #29264e;
+}
+
+.course-section p {
+    color: #8589a2;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+}
+
+.course-card {
+    background: white;
+    border: 1px solid #e7e3fa;
+    border-radius: 15px;
+    padding: 19px;
+    cursor: pointer;
+    text-align: left;
+    transition: .25s;
+    color: #29264e;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    border-color: #8065e8;
+    box-shadow: 0 8px 20px #5146d820;
+}
+
+.course-icon {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.course-card h4 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.course-card span {
+    font-size: 11px;
+    color: #8176c9;
+}
+
+/* CHAT CARD */
+
+.chat-card {
+    background: white;
+    border: 1px solid #e9e8f2;
+    border-radius: 19px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px #29245a0b;
+}
+
+.chat-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #eeeeF5;
+}
+
+.bot-avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #5146d8, #a855f7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.chat-heading h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.chat-heading p {
+    color: #8589a2;
+    font-size: 11px;
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+    background: #20c77a;
+    border-radius: 50%;
+    display: inline-block;
+    margin-left: 5px;
+}
+
+/* CHAT AREA */
+
+.chat-box {
+    height: 380px;
+    overflow-y: auto;
+    padding: 24px;
+    background: #fbfbfe;
+}
+
+.message-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+}
+
+.message-row.user-row {
+    justify-content: flex-end;
+}
+
+.small-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 11px;
+    background: #eeeaff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.message {
+    max-width: 78%;
+    padding: 14px 17px;
+    border-radius: 4px 15px 15px 15px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+.bot {
+    background: #f0efff;
+    color: #33305d;
+    border: 1px solid #e8e5ff;
+}
+
+.user {
+    background: linear-gradient(135deg, #5146d8, #8055db);
+    color: white;
+    border-radius: 15px 4px 15px 15px;
+}
+
+/* TYPING ANIMATION */
+
+.typing {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 65px;
+}
+
+.typing span {
+    width: 7px;
+    height: 7px;
+    background: #7867d9;
+    border-radius: 50%;
+    animation: bounce 1s infinite;
+}
+
+.typing span:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.typing span:nth-child(3) {
+    animation-delay: .3s;
+}
+
+@keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-6px); }
+}
+
+/* INPUT */
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    padding: 18px 22px 12px;
+    background: white;
+    border-top: 1px solid #eeeeF5;
+}
+
+.input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 17px;
+    border: 1px solid #deddea;
+    border-radius: 12px;
+    outline: none;
+    font-size: 13px;
+    background: #fafaff;
+    transition: .2s;
+}
+
+.input-area input:focus {
+    border-color: #7563e8;
+    box-shadow: 0 0 0 3px #7563e815;
+}
+
+.send-btn {
+    background: linear-gradient(135deg, #5146d8, #8055db);
+    color: white;
+    border: none;
+    padding: 0 23px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.send-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px #5146d840;
+}
+
+.send-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.hint {
+    padding: 0 24px 14px;
+    color: #999bb0;
+    font-size: 10px;
+}
+
+/* SUGGESTIONS */
+
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 5px 22px 20px;
+}
+
+.suggestions button {
+    background: #f4f2ff;
+    color: #5b4ac7;
+    border: 1px solid #e2dcff;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.suggestions button:hover {
+    background: #e7e1ff;
+    border-color: #a99bf0;
+}
+
+/* FEEDBACK */
+
+.feedback-card {
+    background: white;
+    border: 1px solid #e9e8f2;
+    padding: 23px;
+    border-radius: 17px;
+    margin-top: 23px;
+    box-shadow: 0 5px 25px #29245a08;
+}
+
+.feedback-card h3 {
+    font-size: 15px;
+    margin-bottom: 16px;
+}
+
+.feedback-card label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.feedback-card select,
+.feedback-card textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 6px 0 15px;
+    border: 1px solid #deddea;
+    border-radius: 9px;
+    outline: none;
+    font-size: 12px;
+}
+
+.feedback-card textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+.feedback-card button {
+    background: linear-gradient(135deg, #5146d8, #8055db);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#feedbackMessage {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #16834e;
+}
+
+footer {
+    text-align: center;
+    color: #9295aa;
+    font-size: 11px;
+    margin-top: 25px;
+    padding-bottom: 10px;
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .subtitle {
+        margin-bottom: 15px;
+    }
+
+    .nav-title,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .nav-item {
+        display: inline-block;
+        padding: 9px 10px;
+        margin: 3px;
+        font-size: 11px;
+    }
+
+    .main {
+        padding: 16px;
+    }
+
+    .topbar h2 {
+        font-size: 16px;
+    }
+
+    .welcome {
+        padding: 23px;
+    }
+
+    .welcome h2 {
+        font-size: 20px;
+    }
+
+    .chat-box {
+        height: 380px;
+        padding: 16px;
+    }
+
+    .message {
+        max-width: 88%;
+    }
+
+    .input-area {
+        padding: 13px;
+    }
+
+    .send-btn {
+        padding: 0 15px;
+    }
+
+    .suggestions {
+        padding: 5px 13px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo-area">
+            <div class="logo-icon">✦</div>
+            <div class="logo">SVSU AI</div>
+        </div>
+
+        <div class="subtitle">Smart Student Assistant</div>
+
+        <div class="nav-title">Main Menu</div>
+
+        <a class="nav-item active" href="/">🏠 Home</a>
+        <a class="nav-item" href="#chat">💬 AI Chat Assistant</a>
+        <a class="nav-item" href="#feedback">⭐ Feedback</a>
+
+        <div class="nav-title">University</div>
+
+        <a class="nav-item" href="https://svsu.ac.in" target="_blank">🌐 University Website</a>
+        <a class="nav-item" href="https://admission.svsu.ac.in" target="_blank">🎓 Admissions</a>
+        <a class="nav-item" href="/admin">🔐 Admin Login</a>
+
+        <div class="sidebar-bottom">
+            <p><strong>Shri Vishwakarma Skill University</strong></p>
+            <p>Village Dudhola, Palwal, Haryana</p>
+            <p>Helpline: 1800 1800 147</p>
+            <p style="margin-top:12px;">© 2026 SVSU Assistant</p>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="topbar">
+            <h2>Student Enquiry Portal</h2>
+            <div class="status">● AI Assistant Online</div>
+        </div>
+
+        <!-- WELCOME -->
+
+        <section class="welcome">
+            <div class="welcome-tag">✦ YOUR SMART UNIVERSITY COMPANION</div>
+
+            <h2>Welcome to SVSU! 👋</h2>
+
+            <p>
+                Explore your university with the help of our AI Student Assistant.
+                Get information about courses, admissions, fees, eligibility and more.
+            </p>
+        </section>
+
+<!-- INTERACTIVE COURSE SECTION -->
+
+<section class="course-section">
+
+    <h3>🎓 Explore Our Courses</h3>
+    <p>Select a course to ask the AI Assistant about it.</p>
+
+    <div class="course-grid">
+
+        <button class="course-card" onclick="askQuestion('Tell me about MCA course, fees and duration')">
+            <div class="course-icon">💻</div>
+            <h4>MCA</h4>
+            <span>Computer Applications →</span>
+        </button>
+
+        <button class="course-card" onclick="askQuestion('Tell me about B.Tech course, fees and duration')">
+            <div class="course-icon">⚙️</div>
+            <h4>B.Tech</h4>
+            <span>Engineering →</span>
+        </button>
+
+        <button class="course-card" onclick="askQuestion('Tell me about MBA course, fees and duration')">
+            <div class="course-icon">📊</div>
+            <h4>MBA</h4>
+            <span>Management →</span>
+        </button>
+
+        <button class="course-card" onclick="askQuestion('Tell me about BBA course, fees and duration')">
+            <div class="course-icon">📈</div>
+            <h4>BBA</h4>
+            <span>Business Administration →</span>
+        </button>
+
+        <button class="course-card" onclick="askQuestion('Tell me about BCA course, fees and duration')">
+            <div class="course-icon">🖥️</div>
+            <h4>BCA</h4>
+            <span>Computer Applications →</span>
+        </button>
+
+    </div>
+
+</section>
+
+        <!-- CHAT -->
+
+        <section class="chat-card" id="chat">
+
+            <div class="chat-heading">
+
+                <div class="bot-avatar">✦</div>
+
+                <div>
+                    <h3>SVSU AI Chat Assistant <span class="online-dot"></span></h3>
+                    <p>Your virtual university enquiry partner</p>
+                </div>
+
+            </div>
+
+            <div class="chat-box" id="chatBox">
+
+                <div class="message-row">
+                    <div class="small-avatar">✦</div>
+
+                    <div class="message bot">
+                        Hello! Welcome to Shri Vishwakarma Skill University.
+
+                        I am your AI Student Assistant. I can help you with university courses, fees, admission process and other student enquiries.
+
+                        How can I help you today?
+                    </div>
+                </div>
+
+            </div>
+
+            <form class="input-area" id="chatForm">
+
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Ask anything about SVSU..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button class="send-btn" id="sendButton" type="submit">
+                    Send ➤
+                </button>
+
+            </form>
+
+            <div class="hint">
+                ✦ AI responses are based on the chatbot's available university information.
+            </div>
+
+            <div class="suggestions">
+
+                <button type="button" onclick="askQuestion('What courses are available?')">
+                    🎓 Courses
+                </button>
+
+                <button type="button" onclick="askQuestion('MCA fees')">
+                    💰 MCA Fees
+                </button>
+
+                <button type="button" onclick="askQuestion('B.Tech duration')">
+                    📚 B.Tech Duration
+                </button>
+
+                <button type="button" onclick="askQuestion('How can I get admission?')">
+                    📝 Admission
+                </button>
+
+                <button type="button" onclick="askQuestion('Contact university')">
+                    📞 Contact
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- FEEDBACK -->
+
+        <section class="feedback-card" id="feedback">
+
+            <h3>⭐ Share Your Feedback</h3>
+
+            <label for="rating">How was your experience?</label>
+
+            <select id="rating">
+                <option value="">Select rating</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very Good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Average</option>
+                <option value="1">1 - Poor</option>
+            </select>
+
+            <textarea
+                id="comment"
+                placeholder="Write your valuable feedback..."
+            ></textarea>
+
+            <button type="button" onclick="submitFeedback()">
+                Submit Feedback →
+            </button>
+
+            <p id="feedbackMessage"></p>
+
+        </section>
+
+        <footer>
+            © 2026 Shri Vishwakarma Skill University | AI Student Enquiry Chatbot
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+
+const chatBox = document.getElementById("chatBox");
+const userInput = document.getElementById("userInput");
+const chatForm = document.getElementById("chatForm");
+const sendButton = document.getElementById("sendButton");
+
+function scrollChat() {
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function addMessage(message, type) {
+
+    const row = document.createElement("div");
+    row.className = "message-row";
+
+    if (type === "user") {
+        row.classList.add("user-row");
+    } else {
+        const avatar = document.createElement("div");
+        avatar.className = "small-avatar";
+        avatar.textContent = "✦";
+        row.appendChild(avatar);
+    }
+
+    const bubble = document.createElement("div");
+    bubble.className = "message " + type;
+    bubble.textContent = message;
+
+    row.appendChild(bubble);
+    chatBox.appendChild(row);
+
+    scrollChat();
+
+    return row;
+}
+
+function showTyping() {
+
+    const row = document.createElement("div");
+    row.className = "message-row";
+    row.id = "typingIndicator";
+
+    const avatar = document.createElement("div");
+    avatar.className = "small-avatar";
+    avatar.textContent = "✦";
+
+    const bubble = document.createElement("div");
+    bubble.className = "message bot typing";
+
+    for (let i = 0; i < 3; i++) {
+        const dot = document.createElement("span");
+        bubble.appendChild(dot);
+    }
+
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+
+    chatBox.appendChild(row);
+    scrollChat();
+}
+
+async function sendMessage() {
+
+    const message = userInput.value.trim();
+
+    if (!message) {
+        return;
+    }
+
+    addMessage(message, "user");
+
+    userInput.value = "";
+    sendButton.disabled = true;
+
+    showTyping();
+
+    try {
+
+        const response = await fetch("/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message
+            })
+        });
+
+        const data = await response.json();
+
+        const typing = document.getElementById("typingIndicator");
+
+        if (typing) {
+            typing.remove();
+        }
+
+        if (!response.ok) {
+            addMessage(
+                data.response || "Something went wrong. Please try again.",
+                "bot"
+            );
+            return;
+        }
+
+        addMessage(
+            data.response || "Sorry, I could not find an answer.",
+            "bot"
+        );
+
+    } catch (error) {
+
+        const typing = document.getElementById("typingIndicator");
+
+        if (typing) {
+            typing.remove();
+        }
+
+        addMessage(
+            "Unable to connect to the server. Please try again.",
+            "bot"
+        );
+
+    } finally {
+        sendButton.disabled = false;
+        userInput.focus();
+    }
+}
+
+chatForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    sendMessage();
+});
+
+function askQuestion(question) {
+    userInput.value = question;
+    sendMessage();
+}
+
+// FEEDBACK FUNCTION
+
+async function submitFeedback() {
+
+    const rating = document.getElementById("rating").value;
+    const comment = document.getElementById("comment").value.trim();
+    const message = document.getElementById("feedbackMessage");
+
+    if (!rating) {
+        message.style.color = "#dc2626";
+        message.textContent = "Please select a rating.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch("/feedback", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                rating: rating,
+                comment: comment
+            })
+        });
+
+        const data = await response.json();
+
+        message.style.color = response.ok ? "#16834e" : "#dc2626";
+        message.textContent = data.message || "Feedback submitted.";
+
+        if (response.ok) {
+            document.getElementById("rating").value = "";
+            document.getElementById("comment").value = "";
+        }
+
+    } catch (error) {
+
+        message.style.color = "#dc2626";
+        message.textContent = "Unable to submit feedback. Please try again.";
+
+    }
+}
+
+</script>
+
+</body>
+</html>
